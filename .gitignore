@@ -1,0 +1,7 @@
+**/*.sv
+DREAMS.md
+WORKING.md
+memory/
+session_checkpoint.md
+SESSION_CHECKPOINT.md
+session_status.json
