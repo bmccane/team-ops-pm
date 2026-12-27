@@ -54,6 +54,20 @@ Never permanently delete (`rm`, overwrite-to-empty, or truncate) anything unique
 
 ---
 
+### TeamOps scripts
+
+* For changes to `yt` or `yt-poll`, create tickets against
+  `/home/pi/.openclaw/workspace/team-ops`, with an explicit working branch
+  and scope covering the repository copies and relevant tests.
+* Include acceptance criteria for testing the repository copies without
+  replacing the deployed `.local/bin` scripts or changing cron.
+* Include any deployment, compatibility, and rollback notes needed for
+  the reviewer to hand off to `wbmccane`.
+* Treat the initial import of the deployed scripts and the addition of
+  subtask support as separate, reviewable stories.
+
+---
+
 ## YouTrack Coordination
 
 Use the `yt` CLI wrapper with `--agent eng-pm`. Never read or print token files directly. Project `OPE` uses the **`Stage`** field for Kanban board columns.
