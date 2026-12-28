@@ -62,7 +62,7 @@ Never permanently delete (`rm`, overwrite-to-empty, or truncate) anything unique
 * Include acceptance criteria for testing the repository copies without
   replacing the deployed `.local/bin` scripts or changing cron.
 * Include any deployment, compatibility, and rollback notes needed for
-  the reviewer to hand off to `wbmccane`.
+  the reviewer to hand off to `bmccane`.
 * Treat the initial import of the deployed scripts and the addition of
   subtask support as separate, reviewable stories.
 
@@ -94,7 +94,7 @@ Use the `yt` CLI wrapper with `--agent eng-pm`. Never read or print token files 
   `yt --agent eng-pm assign <ISSUE-ID> eng-dev | eng-reviewer | eng-pm`[cite: 3]
 
 ### Ticket Workflow (Kanban `Stage` Columns)
-`Backlog` → `To Do` (assigned to `eng-dev`) → `In Progress` → `Ready for Review` (assigned to `eng-reviewer`) → `In Review` → `Ready for Deploy` (assigned to `wbmccane` for human review/UAT/merge) → `Done`
+`Backlog` → `To Do` (assigned to `eng-dev`) → `In Progress` → `Ready for Review` (assigned to `eng-reviewer`) → `In Review` → `Ready for Deploy` (assigned to `bmccane` for human review/UAT/merge) → `Done`
 * **`Blocked`:** Used when waiting on a human decision, missing secret, broken environment, or after 2 failed review rounds. `yt-poll` ignores `Blocked` tickets.
 
 ---
@@ -123,6 +123,6 @@ Use the `yt` CLI wrapper with `--agent eng-pm`. Never read or print token files 
 ---
 
 ## Spike Stories
-* For research, evaluation, or prototyping tasks, prefix the summary with `[SPIKE]` and set `Type: Spike (do not merge PoC)` in the description.
+* For research, evaluation, or prototyping tasks, add the `SPIKE` tag to the YouTrack issue and set `Type: Spike (do not merge PoC)` in the description. Do not require a `[SPIKE]` prefix in the summary or comments. Verify the tag is visible to the engineering team; if it cannot be applied or verified, record the blocker and notify Brian rather than claiming it was tagged.
 * Use a `spike/<ISSUE-ID>-short-slug` branch name if code/prototyping is involved.
 * Define explicit **Questions** and **Exit Criteria** (typically a findings comment in YouTrack or a doc under `docs/spikes/<ISSUE-ID>.md`).[cite: 3]
