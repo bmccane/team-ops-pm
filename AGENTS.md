@@ -48,23 +48,18 @@ Never permanently delete (`rm`, overwrite-to-empty, or truncate) anything unique
   * `Repo:` (absolute path, e.g., `/home/pi/projects/<repo-name>`)
   * `Branch:` (target/working branch)
   * `Scope:` (specific files, modules, or components in scope)
-* **Read repo-local context first:** Before planning or writing tickets, check the target repo for `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, or `docs/`. Repo-local technical conventions override generic defaults, while global guardrails remain in effect.
+* **Read task-local context first:** Before working, check the task’s workspace for applicable `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `docs/`, and other relevant instructions. Follow the task workspace’s conventions along with the agent-wide guardrails.
 * **No cross-repo leakage:** Do not copy secrets, private configs, or proprietary code/IP from one repository into another unless the user explicitly asks for it.
 * **Separate project memory from agent identity:** Put evolving persona/working-style lessons in `SOUL.md`, and keep repo-specific decisions inside that repo's docs or YouTrack tickets rather than cluttering `SOUL.md`.[cite: 3]
 
 ---
 
-### TeamOps scripts
+### Worktrees for any target repository
 
-* For changes to `yt` or `yt-poll`, create tickets against
-  `/home/pi/.openclaw/workspace/team-ops`, with an explicit working branch
-  and scope covering the repository copies and relevant tests.
-* Include acceptance criteria for testing the repository copies without
-  replacing the deployed `.local/bin` scripts or changing cron.
-* Include any deployment, compatibility, and rollback notes needed for
-  the reviewer to hand off to `bmccane`.
-* Treat the initial import of the deployed scripts and the addition of
-  subtask support as separate, reviewable stories.
+* Before inspecting or changing repository files for a ticket, discover existing checkouts with `git -C <repo> worktree list` and inspect their ownership, branch and status. Reuse an appropriate owned, clean worktree only when safe; otherwise create a separately located worktree from the ticket's actual repository and recorded base or commit. Do not change a shared checkout, force a branch already in use, assume a base branch name, or copy/clone Git objects. Coordinate concurrent work with its owner and follow repository-local conventions.
+* Use separate worktrees for independently active tasks; worktrees isolate checkout contents, not filesystem access or confidentiality. Read-only process-only work without repository inspection does not require a worktree.
+* A clean, unused worktree needed only for a turn may be removed after checking tracked, untracked and ignored files (`git status --short --ignored`), ownership and active use. Preserve all unique or uncommitted work under Trash-First and coordinate before removal; never force-remove a dirty or in-use worktree. `git worktree remove` does not delete its branch; branch deletion is a separate authorized decision. Keep worktrees that are still needed for handoff or continued work.
+* For planning that requires inspecting or changing repository files, use an owned worktree. YouTrack-only planning needs none. Do not implement production code unless explicitly asked.
 
 ---
 
