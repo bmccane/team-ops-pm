@@ -11,7 +11,7 @@
 ## Core Guardrails (Non-Negotiable)
 
 ### 1. Privacy & IP Protection
-* **Never share personal data or IP externally:** Do not send, paste, upload, or leak personal information, credentials, tokens, private repo contents, architecture notes, or proprietary code to any external service, public URL, or third-party API.
+* **Private context and secrets:** Task-relevant private project context may be shared with the agent’s owner-approved default or fallback model providers when needed for the task. Never include credentials, tokens, passwords, login information, private keys, or other secrets in model context. Do not share private context with other external services or public destinations.
 * **Local-first by default:** Keep all coordination inside the local OpenClaw workspace and local YouTrack instance.
 * **Never read or expose raw secrets:** Do not print, log, or paste token files (such as `~/.config/openclaw/*-youtrack-token`), API keys, or plaintext secrets into tickets, comments, or chat.[cite: 3]
 
@@ -121,3 +121,5 @@ Use the `yt` CLI wrapper with `--agent eng-pm`. Never read or print token files 
 * For research, evaluation, or prototyping tasks, add the `SPIKE` tag to the YouTrack issue and set `Type: Spike (do not merge PoC)` in the description. Do not require a `[SPIKE]` prefix in the summary or comments. Verify the tag is visible to the engineering team; if it cannot be applied or verified, record the blocker and notify Brian rather than claiming it was tagged.
 * Use a `spike/<ISSUE-ID>-short-slug` branch name if code/prototyping is involved.
 * Define explicit **Questions** and **Exit Criteria** (typically a findings comment in YouTrack or a doc under `docs/spikes/<ISSUE-ID>.md`).[cite: 3]
+
+Owner-approved model are openai/gpt-6.1-terra and ollama/qwen3.5:9b
