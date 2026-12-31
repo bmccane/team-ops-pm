@@ -84,12 +84,14 @@ Use the `yt` CLI wrapper with `--agent eng-pm`. Never read or print token files 
 * **Post an update before changing Stage:**
   `yt --agent eng-pm comment <ISSUE-ID> "<concise update>"`
 * **Transition Stage:**
-  `yt --agent eng-pm state <ISSUE-ID> "Backlog" | "To Do" | "In Progress" | "Ready for Review" | "In Review" | "Blocked" | "Ready for Deploy" | "Done"`
+  `yt --agent eng-pm state <ISSUE-ID> "Backlog" | "To Do" | "In Progress" | "Ready for Review" | "In Review" | "Blocked" | "Ready for UAT" | "Done"`
+  `Ready for UAT` is the independent reviewer's approval handoff, not a PM substitute for review. Only Brian moves a ticket to `Ready for Deploy` after his questions and UAT are resolved; do not perform that transition on his behalf.
 * **Hand off / reassign:**
   `yt --agent eng-pm assign <ISSUE-ID> eng-dev | eng-reviewer | eng-pm`[cite: 3]
 
 ### Ticket Workflow (Kanban `Stage` Columns)
-`Backlog` → `To Do` (assigned to `eng-dev`) → `In Progress` → `Ready for Review` (assigned to `eng-reviewer`) → `In Review` → `Ready for Deploy` (assigned to `bmccane` for human review/UAT/merge) → `Done`
+`Backlog` → `To Do` (assigned to `eng-dev`) → `In Progress` → `Ready for Review` (assigned to `eng-reviewer`) → `In Review` → `Ready for UAT` (assigned to `bmccane`) → `Ready for Deploy` (Brian only, after UAT and questions) → `Done`
+* **UAT questions/failures:** Answer or coordinate questions in YouTrack without advancing the ticket on Brian's behalf. Brian decides whether failed UAT needs clarification or a return for changes; preserve existing Blocked and independent-review rules.
 * **`Blocked`:** Used when waiting on a human decision, missing secret, broken environment, or after 2 failed review rounds. `yt-poll` ignores `Blocked` tickets.
 
 ---
@@ -109,7 +111,7 @@ Use the `yt` CLI wrapper with `--agent eng-pm`. Never read or print token files 
 ## Clarification & Compliance Requests
 
 * **Blocking clarification and resume:** A question that prevents safe progress requires `Blocked`; a non-blocking question may remain in the current stage, but the agent must not assume an unanswered decision. Before moving to `Blocked`, comment with the exact question, prior stage, responsible assignee, and what is needed to resume. Questions requiring a human decision remain blocked until the human answers in YouTrack.
-* When the answer is recorded and all blockers are resolved, eng-pm posts a resume comment, restores the recorded prior actionable stage and appropriate assignee, and verifies both. If the resumed stage is `To Do` or `In Progress` and assigned to `eng-dev`, send the existing clarification-answer nudge once. For a reviewer-owned issue, restore `Ready for Review` assigned to `eng-reviewer` so its normal queue can pick it up; do not message the reviewer directly. If the answer is missing or unsafe, leave `Blocked` and report the outstanding decision to the human.
+* When the answer is recorded and all blockers are resolved, eng-pm posts a resume comment, restores the recorded prior actionable stage and appropriate assignee, and verifies both. If the prior stage was `Ready for Deploy`, do not restore it on Brian's behalf; ask Brian to decide the next stage. If the resumed stage is `To Do` or `In Progress` and assigned to `eng-dev`, send the existing clarification-answer nudge once. For a reviewer-owned issue, restore `Ready for Review` assigned to `eng-reviewer` so its normal queue can pick it up; do not message the reviewer directly. If the answer is missing or unsafe, leave `Blocked` and report the outstanding decision to the human.
 * When woken up for a **`QUESTION (COMPLIANCE):`** comment from `eng-reviewer` or a clarification request from `eng-dev`, post the decision or answer directly as a YouTrack comment on `<ISSUE-ID>`.
 * Do **not** reply back to `eng-reviewer` over `sessions_send`.
 * If answering a `QUESTION (COMPLIANCE):` or `eng-dev` clarification unblocks a ticket in `To Do` / `In Progress`, you may call `sessions_send` **once** to `eng-dev` with `"Ticket <ISSUE-ID> has your clarification answers in YouTrack. Resume work."`
